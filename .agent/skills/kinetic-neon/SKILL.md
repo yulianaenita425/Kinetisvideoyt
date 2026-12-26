@@ -1,7 +1,26 @@
-﻿---
+---
 name: kinetic-neon-editor
 description: Mengubah video talking-head mentah menjadi video vertikal 9:16 bergaya kinetic typography dark-neon modern menggunakan Remotion lengkap dengan auto-subtitle dan efek suara (SFX).
 ---
+
+# Aturan Analisis & Kurasi Highlight (Wajib Sebelum Editing)
+
+1. **Analisis Keseluruhan Video & Screening Multi-Topik (Jangan Otomatis Ambil Awal Video):**
+   - Sebelum memotong atau menyusun storyboard, baca dan analisis keseluruhan isi `public/mentah.mp4` (ekstrak audio + transkrip penuh menggunakan FFmpeg/`@remotion/install-whisper-cpp` serta sampel frame visual).
+   - Pilih **segmen/topik paling unik, kuat secara hook di 3 detik pertama, memancing rasa penasaran, emosional/lucu/mengejutkan, dan berpotensi trending/viral** — jangan asal mengambil bagian awal video.
+   - **Aturan Multi-Topik & Durasi:**
+     - Setiap topik terpilih berdurasi **60–90 detik utuh dan tuntas** (jangan memotong kalimat di tengah-tengah).
+     - Jika ditemukan **1 topik** kuat: total durasi akhir **60–90 detik**.
+     - Jika ditemukan **2 topik** kuat (atau lebih, prioritaskan 2 terkuat): gabungkan berurutan (**Topik 1: 60–90 detik → Pemisah Topik / Chapter Bumper bergaya Kinetic Neon ~2 detik → Topik 2: 60–90 detik**) sehingga total durasi akhir **120–180 detik**.
+   - Laporkan secara singkat alasan pemilihan masing-masing topik, judul pemisah topiknya, beserta rentang timestamp aslinya (`start – end`) sebelum menyusun timeline final.
+2. **Kurasi Visual Fokus Manusia (Tanpa Meja Kosong & Tanpa Ilustrasi Kaku):**
+   - Seluruh visual wajib fokus pada **orang yang sedang berbicara, berekspresi, atau berinteraksi**.
+   - Hindari/potong/geser setiap scene yang mengarah ke **meja kosong, objek tidak jelas, sudut kamera tanpa subjek, atau jeda mati**.
+   - Untuk video sumber 16:9 *wide two-shot*, gunakan framing kamera horizontal (`focusX`, `focusY`) yang mengarah tepat ke wajah pembicara, atau gunakan mode **split-screen vertikal atas-bawah (`splitTwoShot: true`)** agar kedua pembicara terlihat berinteraksi tanpa menyorot meja kosong di tengah.
+   - Jangan gunakan cutaway ilustrasi/grafik statis penuh yang kaku dan menutupi video pembicara (kecuali diminta secara eksplisit). Pertahankan cuplikan video asli orang berbicara dengan overlay *Kinetic Neon* yang dinamis.
+3. **Area Atas Layar Harus Bersih (Tanpa Overlay Pengganggu):**
+   - **Dilarang menampilkan** *progress bar* di bagian atas, *timestamp pill* (`00:34`), maupun *headline/badge* besar (`KineticBadge` seperti label pil + judul + blok highlight di atas layar) karena mengganggu dan menutupi wajah/kepala pembicara.
+   - Pertahankan area atas layar bersih agar ekspresi pembicara terlihat utuh; cukup tampilkan *auto-subtitle* per kata (`KineticCaptions`) di *safe zone* bawah dengan highlight warna `#A3FF12` / `#FF3B30`.
 
 # Aturan Desain & Animasi (Style Guide)
 

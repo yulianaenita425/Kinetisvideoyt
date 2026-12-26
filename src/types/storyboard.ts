@@ -1,4 +1,4 @@
-export type SegmentPattern = "A" | "B" | "C";
+export type SegmentPattern = "A" | "B" | "C" | "DIVIDER";
 
 export type SegmentNode = {
   readonly label: string;
@@ -24,6 +24,16 @@ export type VisualSegment = {
   readonly zoomFrom: number;
   readonly zoomTo: number;
   readonly zoomOriginY?: string;
+  readonly focusX?: number;
+  readonly focusY?: number;
+  readonly splitTwoShot?: boolean;
+  readonly splitTopX?: number;
+  readonly splitBottomX?: number;
+  readonly splitFocusY?: number;
+  // Pattern DIVIDER: Topic Chapter Bumper
+  readonly topicNumber?: string;
+  readonly topicTitle?: string;
+  readonly topicSubtitle?: string;
   readonly sfx: {
     readonly whoosh?: boolean;
     readonly pop?: boolean;

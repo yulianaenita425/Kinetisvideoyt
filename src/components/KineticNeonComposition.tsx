@@ -5,10 +5,10 @@ import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import type { VisualSegment } from "../types/storyboard";
 import { DataChartCutaway } from "./DataChartCutaway";
 import { DynamicSpeakerVideo } from "./DynamicSpeakerVideo";
-import { KineticBadge } from "./KineticBadge";
 import { KineticCaptions } from "./KineticCaptions";
 import { NodeFlowOverlay } from "./NodeFlowOverlay";
 import { SpeakerFrameFX } from "./SpeakerFrameFX";
+import { TopicDivider } from "./TopicDivider";
 import { TransitionFlash } from "./TransitionFlash";
 
 export type KineticNeonProps = {
@@ -49,14 +49,12 @@ export const KineticNeonComposition: React.FC<KineticNeonProps> = ({
             from={from}
             durationInFrames={durationInFrames}
           >
-            {seg.pattern === "A" && seg.headline ? (
-              <KineticBadge
-                eyebrow={seg.eyebrow}
-                headline={seg.headline}
-                highlight={seg.highlight}
+            {seg.pattern === "DIVIDER" && seg.topicTitle ? (
+              <TopicDivider
+                topicNumber={seg.topicNumber ?? "TOPIK BERIKUTNYA"}
+                topicTitle={seg.topicTitle}
+                topicSubtitle={seg.topicSubtitle}
                 tone={seg.tone}
-                position={seg.position ?? "top"}
-                size={seg.badgeSize ?? "lg"}
               />
             ) : null}
 
