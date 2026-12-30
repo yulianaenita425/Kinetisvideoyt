@@ -8,10 +8,11 @@ description: Mengubah video talking-head mentah menjadi video vertikal 9:16 berg
 1. **Analisis Keseluruhan Video & Screening Multi-Topik (Jangan Otomatis Ambil Awal Video):**
    - Sebelum memotong atau menyusun storyboard, baca dan analisis keseluruhan isi `public/mentah.mp4` (ekstrak audio + transkrip penuh menggunakan FFmpeg/`@remotion/install-whisper-cpp` serta sampel frame visual).
    - Pilih **segmen/topik paling unik, kuat secara hook di 3 detik pertama, memancing rasa penasaran, emosional/lucu/mengejutkan, dan berpotensi trending/viral** — jangan asal mengambil bagian awal video.
-   - **Aturan Multi-Topik & Durasi:**
+   - **Aturan Multi-Topik & Durasi (Maksimal 10 Topik):**
      - Setiap topik terpilih berdurasi **60–90 detik utuh dan tuntas** (jangan memotong kalimat di tengah-tengah).
      - Jika ditemukan **1 topik** kuat: total durasi akhir **60–90 detik**.
-     - Jika ditemukan **2 topik** kuat (atau lebih, prioritaskan 2 terkuat): gabungkan berurutan (**Topik 1: 60–90 detik → Pemisah Topik / Chapter Bumper bergaya Kinetic Neon ~2 detik → Topik 2: 60–90 detik**) sehingga total durasi akhir **120–180 detik**.
+     - Jika ditemukan **lebih dari 1 topik** kuat (minimal 2 hingga **maksimal 10 topik** pada video panjang): gabungkan seluruh topik terpilih secara berurutan (**Topik 1: 60–90 detik → Pemisah Topik / Chapter Bumper bergaya Kinetic Neon ~2 detik → Topik 2: 60–90 detik → ... → Topik N**) sehingga total durasi akhir menyesuaikan jumlah topik terpilih (misalnya 2 topik = 120–180 detik, hingga maksimal 10 topik = ~10–15 menit).
+     - Jika ditemukan lebih dari 10 kandidat, prioritaskan **maksimal 10 topik terkuat** secara hook dan potensi viral/trending.
    - Laporkan secara singkat alasan pemilihan masing-masing topik, judul pemisah topiknya, beserta rentang timestamp aslinya (`start – end`) sebelum menyusun timeline final.
 2. **Kurasi Visual Fokus Manusia (Tanpa Meja Kosong & Tanpa Ilustrasi Kaku):**
    - Seluruh visual wajib fokus pada **orang yang sedang berbicara, berekspresi, atau berinteraksi**.
